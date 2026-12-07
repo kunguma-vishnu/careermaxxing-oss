@@ -1,0 +1,42 @@
+{
+  "badge": "Simple pricing",
+  "heading": "One credit balance. ",
+  "headingAccent": "Every feature.",
+  "subhead": "Plans are one-time 30-day passes with no auto-renewal. A Job Scan uses {{credits.match}} credit and a Prep Guide uses {{credits.teach}}. The full breakdown is below.",
+  "catalogErrorNotice": "Plans are temporarily unavailable. Please try again later.",
+  "mostPopularBadge": "Most popular",
+  "freeIncludedButton": "Included",
+  "freeStartButton": "Start free",
+  "workingButton": "Working…",
+  "buyButton": "Buy",
+  "currentPlanLabel": "Current plan",
+  "freePerks": {
+    "profileAnalysis": "Full profile analysis",
+    "portfolioWatermark": "Portfolio site (with watermark)",
+    "roadmapLinkedinPortals": "Roadmap, LinkedIn & Job Portals"
+  },
+  "paidPerks": {
+    "roadmap": "Personalized 30-day Roadmap",
+    "linkedinPortals": "LinkedIn & Job Portals content",
+    "portfolioNoWatermark": "Portfolio without watermark + HTML download"
+  },
+  "topups": {
+    "heading": "Top-ups",
+    "intro": "Ran out mid-cycle? Add credits on top of your current balance without changing plans.",
+    "disclaimer": "Secure checkout powered by Razorpay."
+  },
+  "creditUsage": {
+    "heading": "What uses credits",
+    "intro": "Every credit-consuming action shows this badge in the app, with the cost. Failed runs are always refunded automatically."
+  },
+  "featureTable": {
+    "heading": "Included features & plan limits",
+    "featureColumnLabel": "Feature"
+  },
+  "checkoutErrors": {
+    "startFailed": "Could not start checkout. Try again.",
+    "scriptLoadFailed": "Could not load the payment form. Check your connection and try again.",
+    "networkFailed": "That didn't go through. Check your connection and try again."
+  },
+  "finalCtaButton": "Start free"
+}

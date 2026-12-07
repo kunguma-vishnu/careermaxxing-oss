@@ -1,0 +1,412 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Palette as CSS variables (space-separated RGB channels so Tailwind's
+ * /<alpha-value> opacity utilities keep working). One :root for light, a
+ * `.dark` override for dark mode — every component that uses the semantic
+ * tokens (bg, surface, ink, primary…) adapts automatically.
+ */
+:root {
+  --bg: 247 247 249;        /* #F7F7F9 page */
+  --surface: 255 255 255;   /* card */
+  --surface-2: 238 238 242; /* #EEEEF2 subtle inset */
+  --hairline: 226 226 232;  /* #E2E2E8 border */
+  --ink: 15 23 42;          /* #0F172A headings / primary text */
+  --sage: 91 101 119;       /* secondary text */
+  --mist: 148 163 184;      /* faint text */
+  --primary: 79 70 229;     /* #4F46E5 indigo (light-mode CTA) */
+  --primary-dark: 67 56 202; /* #4338CA hover */
+  --indigo: 99 102 241;     /* accent for gradients */
+  /* Foreground for anything sitting on a SOLID --primary / --primary-dark
+     fill. Must be a token, not a literal `text-white`, because --primary
+     hue-shifts to gold in dark mode: white on #FCA311 is 2.0:1 and white on
+     #D98E0A is 2.7:1, both far below the 4.5:1 AA floor. Light mode keeps
+     white (6.3:1 on #4F46E5); dark mode flips to near-black (8.5:1 on gold).
+     Only for SOLID fills — on a --primary/10 tint the correct foreground is
+     text-primary, never this token. */
+  --on-primary: 255 255 255;
+  /* LoadingBar progress gradient (see .loading-bar-* below) — matches the
+     approved reference: royal blue -> purple, ending magenta at 100%.
+     Deliberately does NOT follow --primary's dark-mode gold hue shift (a
+     CTA decision) — a progress bar keeps the blue/purple identity in both
+     themes. Verified 2026-07-25 by pixel comparison: --primary -> --indigo
+     was ~10 degrees of hue apart (an invisible "gradient"), and dark mode
+     started GOLD. */
+  --progress-from: 79 70 229;  /* indigo-600 */
+  --progress-to: 168 85 247;   /* #A855F7 purple-500 */
+  --progress-end: 236 72 153;  /* #EC4899 pink-500, 100% finish */
+  /* Resume-score bands (lib/scoreBand.ts, ProfileDashboard's ScoreRing) —
+     gradients taken verbatim from the approved "Resume Analysis Score Color
+     System" sheet. `-text` is a DARKER step than the gradient, not the same
+     value: the reference's accessibility note calls for darker status text
+     (especially amber) while keeping the ring gradient itself bright. */
+  --score-red-from: 239 68 68;    /* #EF4444 */
+  --score-red-to: 251 113 133;    /* #FB7185 */
+  --score-red-text: 220 38 38;    /* #DC2626 */
+  --score-amber-from: 245 158 11; /* #F59E0B */
+  --score-amber-to: 250 204 21;   /* #FACC15 */
+  --score-amber-text: 180 83 9;   /* #B45309 — never the bright #FACC15 as body text */
+  --score-blue-from: 59 130 246;  /* #3B82F6 */
+  --score-blue-to: 99 102 241;    /* #6366F1 */
+  --score-blue-text: 37 99 235;   /* #2563EB */
+  --score-green-from: 16 185 129; /* #10B981 */
+  --score-green-to: 132 204 22;   /* #84CC16 */
+  --score-green-text: 5 150 105;  /* #059669 */
+  --success: 107 143 113;   /* #6B8F71 */
+  --success-soft: 231 240 233; /* #E7F0E9 */
+  --warning: 217 145 20;
+  --warning-soft: 253 240 219;
+  --danger: 193 80 46;      /* #C1502E needs-work */
+  --danger-soft: 247 228 221; /* #F7E4DD */
+  /* Executive Summary breakdown cards (AtsBreakdownCard's ATS pills +
+     AiBreakdownFinding's Technical/Leadership Breakdown badges) — matched
+     to the "Overview screen visual redesign" design mockup
+     (2026-07-29). Deliberately its OWN token set rather than reusing
+     --success/--warning/--danger/--score-blue-text — those are shared across
+     the whole app (Resume Health bars, roadmap, payments...) and this
+     mockup's flatter, more saturated palette is scoped to just those two
+     components, not a repaint of the app's existing earthy palette. */
+  --breakdown-green: 31 157 85;        /* #1F9D55 */
+  --breakdown-green-soft: 231 248 237; /* #E7F8ED */
+  --breakdown-red: 192 57 43;          /* #C0392B */
+  --breakdown-red-soft: 253 234 234;   /* #FDEAEA */
+  --breakdown-blue: 54 84 209;         /* #3654D1 */
+  --breakdown-blue-soft: 234 240 254;  /* #EAF0FE */
+  --breakdown-amber: 180 83 9;         /* #B45309 */
+  --breakdown-amber-soft: 254 243 226; /* #FEF3E2 */
+  /* "At Typical" / evidenced-but-neutral bands — the mockup deliberately
+     does NOT color these amber like "Adequate"; being typical isn't a
+     problem to fix. */
+  --breakdown-neutral: 91 95 107;        /* #5B5F6B */
+  --breakdown-neutral-soft: 238 240 244; /* #EEF0F4 */
+  /* Profile identity header (ProfileDashboard's PersonalHeader) — the soft
+     violet card background + border from the same mockup. See the `.dark`
+     block: dark mode resolves these to plain --surface/--hairline (no
+     visible gradient), since a light pastel gradient doesn't translate to a
+     dark canvas and the existing internal top-accent overlay already
+     handles dark-mode decoration. */
+  --identity-grad-from: 242 240 253; /* #F2F0FD */
+  --identity-grad-to: 248 246 255;   /* #F8F6FF */
+  --identity-border: 228 225 250;    /* #E4E1FA */
+}
+
+.dark {
+  --bg: 0 0 0;              /* #000000 canvas */
+  --surface: 20 33 61;      /* #14213D surface */
+  --surface-2: 14 24 48;    /* #0E1830 */
+  --hairline: 42 54 84;     /* #2A3654 border */
+  --ink: 229 229 229;       /* #E5E5E5 text */
+  --sage: 148 163 184;      /* slate-400 */
+  /* Lightened from slate-500 (100 116 139), which measured 3.36:1 against
+     --surface — under the 4.5:1 floor for the small metadata text this token
+     is used for, and reproduced on 9 separate strings on the roadmap hub
+     alone. This value clears every dark surface with margin: 5.00:1 on
+     --surface, 5.47:1 on --surface-2, 6.57:1 on the --bg canvas, while
+     staying visibly a step below --sage so the two keep their hierarchy.
+     Light mode is untouched — slate-500 on #F7F7F9 already passes. */
+  --mist: 130 145 168;
+  --primary: 252 163 17;    /* #FCA311 gold (dark-mode CTA — intentional hue shift) */
+  --primary-dark: 217 142 10; /* #D98E0A darker gold */
+  --indigo: 129 140 248;
+  /* Near-black on gold — see the light-mode block. Deliberately NOT --ink
+     (#E5E5E5), which is a light text colour and would be invisible here. */
+  --on-primary: 15 23 42;
+  /* Brighter steps of the same blue->purple->magenta family for dark
+     surfaces — see the light-mode block's comment; never gold. */
+  --progress-from: 99 102 241;  /* indigo-500 */
+  --progress-to: 192 132 252;   /* #C084FC purple-400 */
+  --progress-end: 244 114 182;  /* #F472B6 pink-400 */
+  /* Score-band GRADIENTS deliberately keep their light-mode values (the
+     reference calls for a bright ring in both themes); only the `-text`
+     steps lighten, since dark text on a dark surface fails contrast. */
+  --score-red-from: 239 68 68;
+  --score-red-to: 251 113 133;
+  --score-red-text: 248 113 113;  /* #F87171 */
+  --score-amber-from: 245 158 11;
+  --score-amber-to: 250 204 21;
+  --score-amber-text: 251 191 36; /* #FBBF24 */
+  --score-blue-from: 59 130 246;
+  --score-blue-to: 99 102 241;
+  --score-blue-text: 96 165 250;  /* #60A5FA */
+  --score-green-from: 16 185 129;
+  --score-green-to: 132 204 22;
+  --score-green-text: 52 211 153; /* #34D399 */
+  --success: 143 191 151;   /* #8FBF97 */
+  --success-soft: 26 42 30; /* #1A2A1E */
+  --warning: 224 168 46;    /* #E0A82E amber, nudged off the gold accent */
+  --warning-soft: 51 42 18;
+  --danger: 226 121 92;     /* #E2795C needs-work */
+  --danger-soft: 46 26 20;  /* #2E1A14 */
+  /* Dark-mode steps for the Executive Summary breakdown palette above —
+     the source mockup is light-only, so these are brightened/darkened
+     following the same lighten-text/darken-soft-bg formula already used
+     for --success/--warning/--danger in this block. */
+  --breakdown-green: 74 222 128;         /* #4ADE80 */
+  --breakdown-green-soft: 18 39 26;      /* #12271A */
+  --breakdown-red: 248 113 113;          /* #F87171 */
+  --breakdown-red-soft: 46 26 22;        /* #2E1A16 */
+  --breakdown-blue: 143 166 245;         /* #8FA6F5 */
+  --breakdown-blue-soft: 26 35 64;       /* #1A2340 */
+  --breakdown-amber: 224 168 46;         /* #E0A82E */
+  --breakdown-amber-soft: 51 42 18;      /* #332A12 */
+  --breakdown-neutral: 156 163 175;      /* #9CA3AF */
+  --breakdown-neutral-soft: 35 38 44;    /* #23262C */
+  /* Same value as --surface/--surface and --hairline — i.e. no visible
+     gradient or border-color change in dark mode, see the light-mode
+     block's comment for why. */
+  --identity-grad-from: 20 33 61;
+  --identity-grad-to: 20 33 61;
+  --identity-border: 42 54 84;
+}
+
+:root {
+  color-scheme: light;
+}
+.dark {
+  color-scheme: dark;
+}
+
+/*
+ * Motion tokens. The built-in CSS easings are too weak to read as
+ * intentional; these are the stronger variants. Rules of use:
+ *   --ease-out    entering / exiting elements. Starts fast, so the user sees
+ *                 movement at the exact moment they're watching. Never
+ *                 `ease-in` on UI — it delays the first frame and reads
+ *                 sluggish at an identical duration.
+ *   --ease-in-out on-screen movement and morphs (something already visible
+ *                 travelling to a new position).
+ * Both are exponential — no overshoot. A bounce/elastic curve was drafted
+ * here and removed: nothing in this product UI earned it, and an unused
+ * "spring" token is an invitation to reach for one later.
+ * Durations are capped deliberately: this is an Operate-mode product UI where
+ * users are mid-task, so nothing waits on choreography.
+ */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-press: 120ms;  /* button press feedback */
+  --dur-fast: 160ms;   /* hover, colour, small state flips */
+  --dur-base: 220ms;   /* dropdowns, tabs, disclosure */
+  --dur-slow: 300ms;   /* panels, drawers — the ceiling for UI motion */
+}
+
+/*
+ * Press feedback. A pressable surface that doesn't acknowledge the press
+ * reads as unresponsive, so every button-like control gets a subtle scale.
+ * Transitions (not keyframes) so a rapid re-press retargets from the current
+ * position instead of restarting from zero.
+ */
+/*
+ * `transition` is one property, so two classes cannot each contribute a slice
+ * of it — this rule sits after Tailwind's utilities in the cascade, so a bare
+ * `transition: transform` here would silently delete a `transition-colors`
+ * utility on the same element. It therefore declares the SUPERSET a pressable
+ * control actually animates, and call sites do not add their own
+ * transition-* utility on top.
+ */
+.pressable {
+  transition-property: transform, color, background-color, border-color, box-shadow, opacity;
+  transition-duration: var(--dur-press);
+  transition-timing-function: var(--ease-out);
+}
+.pressable:active {
+  transform: scale(0.97);
+}
+/* Hover effects are gated: touch devices fire :hover on tap, which leaves the
+   hover state stuck after the finger lifts. */
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift {
+    transition: transform var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out);
+  }
+  .hover-lift:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/*
+ * One focus treatment for the whole app. Focus must be visible against both
+ * the surface it sits on and the page behind it, hence the offset ring.
+ */
+.focus-ring:focus-visible,
+.focus-ring:has(:focus-visible) {
+  outline: 2px solid rgb(var(--primary));
+  outline-offset: 2px;
+}
+
+/* Reduced motion keeps opacity and colour (they aid comprehension) and drops
+   movement and scale, rather than disabling everything. */
+@media (prefers-reduced-motion: reduce) {
+  .pressable,
+  .hover-lift {
+    transition: none;
+  }
+  .pressable:active {
+    transform: none;
+  }
+  .hover-lift:hover {
+    transform: none;
+  }
+}
+
+body {
+  background: rgb(var(--bg));
+  color: rgb(var(--ink));
+}
+
+/*
+ * No horizontal scrolling anywhere — mobile, tablet, or desktop.
+ * Long unbroken strings (URLs, mono keywords, model output) wrap instead of
+ * pushing the layout wider than the viewport.
+ */
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+pre,
+code {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.panel {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+/* Signature element: a restrained scanline sweep while a panel is working. */
+@keyframes scanline {
+  0% { top: -10%; opacity: 0; }
+  8% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { top: 110%; opacity: 0; }
+}
+.scanline-host { position: relative; overflow: hidden; }
+.scanline-host::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(var(--primary) / 0.55), transparent);
+  box-shadow: 0 0 14px 2px rgb(var(--primary) / 0.16);
+  animation: scanline 5.5s linear infinite;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scanline-host::after { display: none; }
+}
+
+/* LoadingBar (components/LoadingBar.tsx) — 2026-07-25, replaces ShimmerBar
+   entirely (the block above this comment used to define .shimmer-bar; the
+   unified percentage/gradient bar below supersedes it across all 6
+   generation flows). Gradient fill uses --primary -> --indigo (the latter
+   is already documented above as "accent for gradients"), never a new
+   hardcoded color. The dotted radial-gradient overlay is a pure texture
+   decoration (fixed low-opacity white), not a semantic/brand color — drop
+   it if it hurts legibility at small sizes rather than tinting it. */
+.loading-bar-fill {
+  position: relative;
+}
+.loading-bar-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: radial-gradient(rgb(255 255 255 / 0.35) 1px, transparent 1.5px);
+  background-size: 6px 6px;
+}
+/* Track: light lavender pill with a thin border, per the reference — not a
+   flat gray. */
+.loading-bar-track {
+  background-color: rgb(var(--progress-from) / 0.08);
+  border: 1px solid rgb(var(--hairline));
+}
+/* Fills use the dedicated --progress-* tokens (defined per theme above) —
+   a REAL blue -> purple sweep, ending magenta at 100%; the green success
+   signal lives in the status text/icon, matching the reference. */
+.loading-bar-active {
+  background-image: linear-gradient(90deg, rgb(var(--progress-from)), rgb(var(--progress-to)));
+}
+.loading-bar-almost {
+  background-image: linear-gradient(90deg, rgb(var(--progress-from) / 0.55), rgb(var(--progress-to) / 0.55));
+}
+.loading-bar-success {
+  background-image: linear-gradient(90deg, rgb(var(--progress-from)), rgb(var(--progress-to)), rgb(var(--progress-end)));
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading-bar-fill { transition: none !important; }
+}
+
+/* Scroll-triggered before/after highlight (RewriteExample component): skip
+   the fade and delay for reduced-motion users, land straight on the tint. */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-highlight { transition: none !important; }
+}
+
+.readout {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+/*
+ * Cards. Elevation is declared ONCE: the hairline border carries the edge and
+ * the shadow is only a tight contact shadow. The previous pairing of a 1px
+ * border with a 20px diffuse halo made both signals compete — every card read
+ * slightly out of focus, which compounds badly on the dense dashboard and
+ * roadmap screens where a dozen panels stack. A crisp border is also the more
+ * legible choice at density, so the border is what stayed.
+ */
+.panel {
+  background: rgb(var(--surface));
+  border: 1px solid rgb(var(--hairline));
+  border-radius: 0.9rem;
+  box-shadow: 0 1px 2px rgb(var(--ink) / 0.05);
+}
+.dark .panel {
+  /* Dark surfaces sit on a #000 canvas, where a light shadow is invisible.
+     A 1px top highlight reads as the light source instead. */
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 1px 2px rgb(0 0 0 / 0.4);
+}
+
+/* Profile identity header (ProfileDashboard's PersonalHeader) — a one-off
+   variant of .panel with a soft gradient + violet border instead of the flat
+   --surface/--hairline, matching the "Overview screen visual redesign"
+   mockup. Compound selector so it overrides .panel's background/border-color
+   regardless of source order. */
+.panel.identity-card {
+  background: linear-gradient(135deg, rgb(var(--identity-grad-from)), rgb(var(--identity-grad-to)));
+  border-color: rgb(var(--identity-border));
+}
+
+/* Panels that are themselves a control (clickable cards, nav tiles). The
+   border brightening is what communicates "this responds", the lift only
+   supports it — so the state survives forced-colors and reduced-motion. */
+@media (hover: hover) and (pointer: fine) {
+  .panel-interactive {
+    transition: border-color var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out);
+  }
+  .panel-interactive:hover {
+    border-color: rgb(var(--primary) / 0.45);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgb(var(--ink) / 0.08);
+  }
+  .dark .panel-interactive:hover {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 4px 12px rgb(0 0 0 / 0.5);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel-interactive {
+    transition: border-color var(--dur-fast) linear;
+  }
+  .panel-interactive:hover {
+    transform: none;
+  }
+}

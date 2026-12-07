@@ -1,0 +1,33 @@
+KUNGUMA VISHNU
+Backend & Distributed Systems Engineer
+Bengaluru, India · vishnu@example.com · github.com/example
+
+SUMMARY
+Backend engineer with 4+ years building large-scale, low-latency distributed
+systems in Java on AWS. Comfortable owning services end to end — design,
+delivery, and on-call.
+
+EXPERIENCE
+Senior Software Engineer — PayScale Systems (2022–Present)
+- Built a distributed payment reconciliation service in Java handling 350M+
+  transactions/day, reducing backend load by 99%.
+- Designed and deployed microservices on Kubernetes/Docker across AWS ECS
+  behind ALB.
+- Implemented an event-driven pipeline using Kafka for real-time processing.
+- Tuned Aurora MySQL queries, cutting p99 latency from 800ms to 120ms.
+- Built REST and WebSocket APIs consumed by 100M+ client devices.
+- Introduced DynamoDB for high-throughput session storage.
+
+Software Engineer — Nimbus Cloud (2020–2022)
+- Migrated a monolith to microservices, improving deploy frequency 5x.
+- Built CI/CD with GitHub Actions and Terraform.
+- Added distributed tracing and observability with OpenTelemetry.
+
+SKILLS
+Java, Spring Boot, Kubernetes, Docker, AWS (ECS, ALB, RDS), Kafka,
+Aurora MySQL, DynamoDB, REST, WebSockets, gRPC, Protobuf.
+
+EDUCATION
+B.Tech, Computer Science
+
+Reference: careermaxxing_demo

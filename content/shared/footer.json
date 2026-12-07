@@ -1,0 +1,24 @@
+{
+  "links": {
+    "help": "Help",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "refundPolicy": "Refund Policy"
+  },
+  "tagline": "Careermaxxing: built for candidates, not keywords",
+  "explore": {
+    "heading": "Explore",
+    "whatIsCareermaxxing": "What is Careermaxxing?",
+    "careermaxxingGuide": "Careermaxxing Guide",
+    "careermaxxingIndia": "Careermaxxing in India",
+    "forSoftwareEngineers": "For Software Engineers",
+    "atsResumeChecker": "ATS Resume Checker",
+    "resumeAnalyzer": "Resume Analyzer",
+    "resumeTailoring": "Resume Tailoring",
+    "jobMatching": "Job Matching",
+    "interviewPreparation": "Interview Preparation",
+    "roadmaps": "Career Roadmaps",
+    "hiringNow": "Hiring Now",
+    "freeResources": "Free Resources"
+  }
+}

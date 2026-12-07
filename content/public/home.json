@@ -1,0 +1,115 @@
+{
+  "hero": {
+    "badge": "Free profile analysis",
+    "headline": "Upload your resume. ",
+    "headlineAccent": "We'll tell you what's wrong with it.",
+    "subhead": "No pep talk. Your ATS score, every red flag ranked, and the exact fixes. It's the same six-second read a recruiter gives your resume, written down.",
+    "primaryCta": "Upload your resume",
+    "secondaryCta": "I already have an account",
+    "chipPdf": "PDF, DOCX or plain text",
+    "chipPrivate": "Private & secure",
+    "chipFree": "First analysis is free"
+  },
+  "whatIsIt": {
+    "heading": "What is Careermaxxing?",
+    "paragraph1": "Careermaxxing means working on every part of your career on purpose instead of leaving it to chance: your resume, your skills, your portfolio, how you interview, and how you job hunt.",
+    "paragraph2": "It's also an AI career platform, built in India, that gives you a personal plan to do exactly that. It analyzes your resume, matches it to real jobs, and preps you for the interviews that follow."
+  },
+  "howItWorks": {
+    "heading": "How it works",
+    "subheading": "The real free-analysis flow, in order.",
+    "steps": {
+      "upload": { "title": "Upload your resume", "description": "PDF, DOCX, or plain text." },
+      "analyze": { "title": "We analyze it", "description": "Your ATS score and every red flag holding you back." },
+      "fix": { "title": "We suggest fixes", "description": "Rewritten headline, summary, bullets & skills." },
+      "match": { "title": "Match against a real job", "description": "A match score, your gaps, and a tailored resume & cover letter." }
+    }
+  },
+  "indianMarket": {
+    "heading": "Built for the Indian job market. Useful globally.",
+    "body": "Careermaxxing is built around how hiring actually works in India: freshers writing their first resume, engineers moving from service companies to product companies, and candidates applying for city-based roles at Indian startups and MNCs. The same tools work just as well if you're applying outside India.",
+    "chipFreshers": "Freshers",
+    "chipTransitions": "Service-to-product moves",
+    "chipCompanies": "Indian startups & MNCs",
+    "chipCities": "City-based roles"
+  },
+  "rewrite": {
+    "heading": "One bullet. Before and after.",
+    "subheading": "This is the kind of fix we make, across your whole resume.",
+    "beforeLabel": "Before",
+    "afterLabel": "After"
+  },
+  "jobMatch": {
+    "heading": "Match against a real job",
+    "subheading": "Paste in a job post, as a URL or text. Here's the kind of read-out you get.",
+    "bandReadout": "Shortlist-readiness band",
+    "gapLabel": "Gap:",
+    "footnote1": "Beyond today's score, every match estimates two potentials: what truthful rewriting alone could reach, and what building real proof could reach.",
+    "footnote2": "At 50%+ the same run also writes you a tailored resume and a personal cover letter for that job.",
+    "bands": {
+      "roleMismatch": "Role mismatch",
+      "notReady": "Not ready yet",
+      "viable": "Viable but not competitive",
+      "strong": "Strong candidate",
+      "applyNow": "Apply now"
+    }
+  },
+  "interviewPrep": {
+    "heading": "Get ready to defend what you built",
+    "hint": "Real interview notes for a project on your resume, not generic advice.",
+    "projectPickedBadge": "Project picked",
+    "tradeoffLabel": "Tradeoff worth mentioning",
+    "promptsLabel": "Sample interview prompts",
+    "footnote": "Generated per project from your actual resume, with diagrams for anything architectural.",
+    "diagramBadge": "Architecture diagram · generated example",
+    "defendLabel": "How you'd defend this"
+  },
+  "roadmap": {
+    "heading": "Two 30-day roadmaps. One ",
+    "headingAccent": "target",
+    "headingSuffix": " role.",
+    "subheading": "One track to pass the interview, one to build proof. Both are built around the role you're aiming for, not your current title.",
+    "interviewReadyTitle": "Interview Ready",
+    "interviewReadyDescription": "Exact, role-specific questions. Never \"practice DSA.\" Notes, completion tracking and a heatmap.",
+    "buildProjectTitle": "Build a Project",
+    "buildProjectDescription": "One real project you can put in front of a recruiter, taught step by step the way a mentor would.",
+    "moreRolesNote": "More roles added regularly:",
+    "paidPlansNote": "Part of the paid plans. Regenerate once every 30 days."
+  },
+  "portfolio": {
+    "heading": "Turn your resume into a portfolio website",
+    "subheading": "Six themes. A public page you can send to a recruiter or hiring manager."
+  },
+  "faq": {
+    "heading": "Frequently asked questions",
+    "items": {
+      "free": {
+        "q": "What do I actually get for free?",
+        "a": "One free profile analysis: your ATS score, the red flags in your resume, and rewrite suggestions. No card required. After that, Job Match, tailored resumes, and Interview Prep use credits, and your first portfolio site is free too."
+      },
+      "jobMatch": {
+        "q": "How does Job Match work?",
+        "a": "Paste in a job posting, either the URL or the text itself, and Careermaxxing compares it against your resume: a match score, why you fit or don't, and the specific gaps to close. It also writes you a tailored resume and a cover letter for that job in the same run, for {{credits.match}} credit."
+      },
+      "interviewPrep": {
+        "q": "How is Interview Prep generated?",
+        "a": "For every project on your resume, Careermaxxing builds real interview notes: what you're likely to be asked, the tradeoffs worth mentioning, and diagrams for anything architectural. It's built from your actual resume, not generic interview advice."
+      },
+      "roadmap": {
+        "q": "What's the 30-day roadmap?",
+        "a": "A four-week plan built around the role you're aiming for, not your current title, covering the gap between where your profile stands today and what that target role expects. It's part of the paid plans, and you can regenerate it once every 30 days."
+      },
+      "credits": {
+        "q": "How do credits work?",
+        "a": "Every account has one credit balance, spent per action: profile re-analysis, Job Match, resume creation, Interview Prep, or a portfolio regenerate. If an action fails partway through, the credit is refunded automatically. See the Pricing page for the exact costs."
+      },
+      "refund": {
+        "q": "Can I get a refund?",
+        "a": "Refunds are handled manually, case by case, based on how much of your plan you've used. Email support with your payment reference and we'll work it out with you directly. Full details are on the Refund Policy page."
+      }
+    }
+  },
+  "finalCta": {
+    "buttonLabel": "Start free"
+  }
+}

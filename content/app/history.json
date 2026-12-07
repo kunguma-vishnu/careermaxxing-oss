@@ -1,0 +1,16 @@
+{
+  "heading": "History & credit activity",
+  "subheading": "Everything you've run, in one place. Every result is saved, and you can reopen any of them.",
+  "creditsSpentLabel": "credits spent",
+  "searchPlaceholder": "Search your history…",
+  "sortNewest": "Newest first",
+  "sortOldest": "Oldest first",
+  "noSearchMatchPrefix": "No history matches",
+  "emptyState": {
+    "prefix": "Nothing here yet.",
+    "analyzeCta": "Analyze your profile",
+    "middle": "or",
+    "matchCta": "run a job match",
+    "suffix": "."
+  }
+}

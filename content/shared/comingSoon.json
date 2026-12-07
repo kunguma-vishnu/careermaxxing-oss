@@ -1,0 +1,14 @@
+{
+  "interestButton": "I'm interested",
+  "interestedButton": "Thanks, we'll keep you posted",
+  "workshop": {
+    "eyebrow": "Coming soon",
+    "title": "Live Workshops",
+    "description": "Group sessions on resume strategy, interviews, and how to pitch yourself, based on what's working for Careermaxxing users right now. Not open yet. We're building it because people keep asking."
+  },
+  "counselling": {
+    "eyebrow": "Coming soon",
+    "title": "1:1 Career Counselling",
+    "description": "One-on-one sessions on your specific situation: which roles to target, whether to take an offer, how to switch careers. Not open yet. We're building it because people keep asking."
+  }
+}

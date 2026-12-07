@@ -1,0 +1,23 @@
+-- Migration 2026-08-25: GA4 client_id column on credit_purchases.
+-- Run once in the Supabase SQL editor (after all prior migrations).
+--
+-- Why: app/api/billing/webhook/route.ts's payment.captured handler fires a
+-- server-side `purchase_complete` event to GA4's Measurement Protocol
+-- (lib/analytics/server.ts sendServerEventToGA4), but had no real GA4
+-- client_id available — it fell back to the literal string
+-- 'server-anonymous' for every single purchase, so GA4 could never
+-- attribute a completed purchase back to the browsing session/source that
+-- drove it. Every purchase conversion was effectively invisible in
+-- funnel/attribution reports.
+--
+-- Fix: components/PricingClient.tsx now captures the visitor's real GA4
+-- client_id (lib/analytics/client.ts getGaClientId(), via gtag('get', ...))
+-- at checkout start and sends it to app/api/billing/checkout/route.ts,
+-- which persists it here on the order row. The webhook reads it back off
+-- the matched credit_purchases row and passes it through to the
+-- Measurement Protocol call. Nullable: a visitor with no analytics consent
+-- (GA never loaded) or NEXT_PUBLIC_GA_MEASUREMENT_ID unset produces no
+-- client_id, and the event falls back to the existing session_id/anonymous
+-- behavior rather than failing.
+
+alter table public.credit_purchases add column if not exists ga_client_id text;

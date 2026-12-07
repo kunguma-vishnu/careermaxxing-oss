@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env*.local
+.vercel
+supabase/.temp/
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+docs/CAREERMAXXING_MASTER_CONTEXT.md
+docs/ROADMAP_CURRENT_HANDOFF.md
+.claude/
+

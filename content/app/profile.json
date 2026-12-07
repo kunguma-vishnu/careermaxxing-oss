@@ -1,0 +1,17 @@
+{
+  "tabs": {
+    "overview": "Overview",
+    "optimize": "Optimize",
+    "matches": "Best Fit Jobs",
+    "linkedin": "Job Portal",
+    "apply": "Apply Now",
+    "portfolio": "Portfolio Site"
+  },
+  "emptyState": {
+    "heading": "Profile",
+    "intro": "A one-time free analysis of your resume: score, ATS health, red flags, rewrites, best-fit roles and a 30-day roadmap.",
+    "description": "Upload your resume and we'll show you everything: your score, the issues, rewrites, and where you stand against other candidates.",
+    "uploadButton": "Upload your resume",
+    "hint": "PDF, DOCX or .txt · free while in preview"
+  }
+}

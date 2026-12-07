@@ -1,0 +1,29 @@
+{
+  "brand": "Careermaxxing",
+  "links": {
+    "jobMatching": "Job Matching",
+    "roadmap": "Roadmap",
+    "myRoadmap": "My Roadmap",
+    "pricing": "Pricing",
+    "freeResourcesLine1": "Free",
+    "freeResourcesLine2": "Resources",
+    "freeResourcesMobile": "Free Resources",
+    "myProfile": "My Profile",
+    "history": "History",
+    "referrals": "Refer & Earn",
+    "help": "Help"
+  },
+  "freeMenu": {
+    "companyLabel": "Company",
+    "companySoonBadge": "soon",
+    "moreToCome": "(More to come)"
+  },
+  "credits": {
+    "label": "Credits",
+    "tip": "Your credit balance. Job Scans use {{credits.match}}, Prep Guides use {{credits.teach}}, resume creation uses {{credits.resume_create}}, portfolio rewrites use {{credits.portfolio_regen}}. See Pricing for details."
+  },
+  "currentPlan": "Current plan",
+  "signOut": "Log out",
+  "login": "Login",
+  "themeLabel": "Theme"
+}

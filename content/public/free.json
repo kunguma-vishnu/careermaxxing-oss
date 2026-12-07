@@ -1,0 +1,18 @@
+{
+  "heading": "Free Resources",
+  "subheading": "No signup required. Career roadmaps and interview practice, free to read.",
+  "roadmapsCard": {
+    "title": "Career Roadmaps",
+    "descriptionSuffix": " role-specific \"how to become a…\" guides, with every skill in order from the basics to advanced."
+  },
+  "dsa75Card": {
+    "title": "DSA 75",
+    "description": "75 practice problems for coding interviews."
+  },
+  "dsaFaqCard": {
+    "title": "DSA FAQ 150",
+    "description": "150 commonly asked interview questions."
+  },
+  "footerPrompt": "Want a personalized 30-day plan built around your resume?",
+  "footerCta": "Sign up free"
+}

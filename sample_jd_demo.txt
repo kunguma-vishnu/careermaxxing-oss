@@ -1,0 +1,23 @@
+About the job — Backend Engineer, Roku APPS team
+
+We're looking for a talented and experienced Backend Engineer to join the Roku
+APPS team. The ideal candidate has a strong background in microservices and a
+track record improving large-scale systems.
+
+What you will be doing
+- Build extremely large-scale platform products and services used by millions
+  of devices.
+- Work with Product/Design to take concepts from ideation to production.
+- Lead efforts to evaluate new technologies and push best practices.
+- Manage project priorities, deadlines, and deliverables.
+- Participate in Agile development: scoping, design, coding, testing, deployment.
+
+We're excited if you have
+- 8+ years building large-scale distributed systems.
+- 5+ years with cloud-based platforms and infrastructure.
+- An understanding of eventual consistency and CAP theorem.
+- Deep experience building microservices using Java for Docker or Kubernetes.
+- Solid understanding of Aurora MySQL and DynamoDB.
+- Hands-on experience with AWS ALB, ECS, RDS.
+- Experience with REST, WebSockets, HTTPS, JSON, and Protobuf.
+- Bachelor's or Master's in Computer Science or Engineering.

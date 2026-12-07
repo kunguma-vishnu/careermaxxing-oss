@@ -1,0 +1,22 @@
+-- Migration 2026-07-28: per-bullet "problem flags" on generated resumes —
+-- storage for the Optimize tab's resume canvas (highlighted critical/warning
+-- spots on the rendered preview, click-to-fix modal). Run in the Supabase
+-- SQL editor. Does not apply itself.
+--
+-- Context: runRewrite (lib/ai.ts) now asks the model to self-flag up to a
+-- handful of remaining weak bullets/fields in the SAME call that generates
+-- the resume (zero extra AI calls/credits) — see lib/resumeFlags.ts for the
+-- flag shape ({path, severity, issue, suggested}) and validation. Flags are
+-- deliberately a SIBLING column, not nested inside `content` — `content`
+-- stays exactly the RewrittenResume shape every exporter (DOCX/PDF) and the
+-- Profile Analysis short-circuit signature (lib/resumeSignature.ts) already
+-- expect untouched.
+--
+-- Additive/nullable, same precedent as content_hash in
+-- 2026-07-25-repeat-analysis-guard.sql: pre-existing rows get NULL, read as
+-- an empty flag list client-side — no backfill, no crash. Only the
+-- "Optimized Resume" (standard) generation path populates this; the
+-- Tailor-made Resume (target_state) and demo-mode rows leave it NULL, and
+-- the canvas simply shows no highlights for those, never an error.
+
+alter table public.resume_rewrites add column if not exists flags jsonb;
